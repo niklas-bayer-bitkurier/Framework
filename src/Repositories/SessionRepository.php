@@ -2,27 +2,14 @@
 
 namespace Framework\Repositories;
 
-use PDO;
 use Framework\Models\Sessions\Session;
 use Framework\Models\Sessions\SessionTokenHashProvider;
 
 /**
  * Represents a repository that handles finding, saving, and deleting operation for session data.
  */
-readonly abstract class SessionRepository
+readonly abstract class SessionRepository extends Repository
 {
-    protected PDO $pdo;
-
-    /**
-     * Initializes a new instance of the {@see SessionRepository} class.
-     *
-     * @param PDO $pdo The database connection to use.
-     */
-    public function __construct(PDO $pdo)
-    {
-        $this->pdo = $pdo;
-    }
-
     /**
      * Retrieves a session by its token hash.
      *

@@ -14,20 +14,8 @@ use Framework\Models\Users\UserWithCredentials;
 /**
  * Represents a repository class for a {@see User}.
  */
-readonly abstract class UserRepository
+readonly abstract class UserRepository extends Repository
 {
-    protected PDO $pdo;
-
-    /**
-     * Initializes a new instance of the {@see UserRepository} class.
-     *
-     * @param PDO $pdo The database connection.
-     */
-    public function __construct(PDO $pdo)
-    {
-        $this->pdo = $pdo;
-    }
-
     /**
      * Retrieves all users.
      *
